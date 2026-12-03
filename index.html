@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Trio</title>
+<link rel="stylesheet" href="css/style.css?v=1">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="sp0" width="3.4" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" style="fill:var(--c0)"/></pattern>
+<pattern id="sp1" width="3.4" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" style="fill:var(--c1)"/></pattern>
+<pattern id="sp2" width="3.4" height="10" patternUnits="userSpaceOnUse"><rect width="1.3" height="10" style="fill:var(--c2)"/></pattern>
+</defs></svg>
+
+<section id="s-menu" class="screen on">
+  <div class="logo"><span class="lg" id="lg"></span><h1>TRIO</h1><p>Ache três cartas em que cada característica é toda igual ou toda diferente.</p></div>
+  <div class="me"><input id="nm" maxlength="14" placeholder="Seu nome"><div class="rk" id="rk"></div></div>
+  <div class="btns">
+    <button class="big" data-a="solo">Solo <small>contra o relógio</small></button>
+    <button class="big" data-a="bots">Contra bots <small>1 a 7 adversários</small></button>
+    <button class="big" data-a="online">Online <small>com rating ranqueado</small></button>
+    <button class="big" data-a="train">Treino <small>complete o trio</small></button>
+    <button data-a="rules">Como jogar</button>
+  </div>
+  <div class="opts">
+    <label><input type="checkbox" id="o-snd" checked> Sons</label>
+    <label><input type="checkbox" id="o-alt"> Cores para daltônicos</label>
+    <label><input type="checkbox" id="o-key" checked> Teclas nas cartas</label>
+  </div>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section id="s-online" class="screen">
+  <h2>Jogar online</h2>
+  <p class="mut">Cada partida com 2+ jogadores altera seu rating (resultado, margem, precisão, ritmo e dicas).</p>
+  <div class="card-box">
+    <button class="big" data-a="host">Criar sala</button>
+    <div class="or">ou entre com um código</div>
+    <div class="row"><input id="code" maxlength="5" placeholder="CÓDIGO" style="text-transform:uppercase;text-align:center;letter-spacing:.3em"><button data-a="join">Entrar</button></div>
+    <div id="on-msg" class="msg"></div>
+  </div>
+  <button data-a="menu">‹ Voltar</button>
+</section>
+
+<section id="s-lobby" class="screen">
+  <h2 id="lb-title">Sala</h2>
+  <div id="lb-code" class="codebox"></div>
+  <div id="lb-plist" class="plist"></div>
+  <div id="lb-host" class="hostctl">
+    <button data-a="addbot">+ Bot</button>
+    <select id="lb-lvl"><option value="facil">Fácil</option><option value="medio" selected>Médio</option><option value="dificil">Difícil</option><option value="mestre">Mestre</option></select>
+    <label><input type="checkbox" id="lb-hint"> Dicas (−1 ponto)</label>
+  </div>
+  <div class="row"><button data-a="leave">‹ Sair</button><button class="big" id="lb-start" data-a="start">Iniciar</button></div>
+  <p class="mut" id="lb-wait"></p>
+</section>
+
+<section id="s-game" class="screen">
+  <header class="top">
+    <button data-a="leave" title="Sair">‹</button>
+    <div class="info"><b id="g-time">0:00</b><span id="g-deck"></span><span id="g-code"></span></div>
+    <div class="acts"><button id="b-hint" data-a="hint">💡 Dica</button><button data-a="snd" id="b-snd">🔊</button></div>
+  </header>
+  <div id="score" class="score"></div>
+  <div id="board" class="board"></div>
+  <footer class="bot"><div id="last" class="last"></div><div id="g-msg" class="gmsg"></div></footer>
+</section>
+
+<section id="s-train" class="screen">
+  <header class="top"><button data-a="menu">‹</button><div class="info"><b id="t-streak">Sequência: 0</b><span id="t-best"></span></div><div></div></header>
+  <p class="mut">Qual carta completa o trio com estas duas?</p>
+  <div class="trow" id="t-pair"></div>
+  <div class="trow opts6" id="t-opts"></div>
+  <p class="gmsg" id="t-msg"></p>
+</section>
+
+<div id="modal" class="modal"><div class="mbox" id="mbox"></div></div>
+<div id="toast"></div>
+
+<script src="js/core.js?v=1"></script>
+<script src="js/net.js?v=1"></script>
+<script src="js/ui.js?v=1"></script>
+</body>
+</html>
